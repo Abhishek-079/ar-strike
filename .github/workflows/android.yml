@@ -1,0 +1,88 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      # Unity + Android images are large; the default runner disk is too small without this.
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          tool-cache: false
+          swap-storage: false
+
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      # The person-detection model is not stored in the repo (licence + size).
+      # It is exported once from the official Ultralytics weights and then cached.
+      - name: Restore detection model
+        id: model
+        uses: actions/cache@v4
+        with:
+          path: Assets/ArShooter/Models/yolo11n.onnx
+          key: yolo11n-onnx-640-opset15-v1
+
+      - name: Set up Python
+        if: steps.model.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Export YOLO11n to ONNX
+        if: steps.model.outputs.cache-hit != 'true'
+        run: |
+          pip install --quiet torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet ultralytics onnx onnxslim
+          yolo export model=yolo11n.pt format=onnx imgsz=640 opset=15
+          mkdir -p Assets/ArShooter/Models
+          mv yolo11n.onnx Assets/ArShooter/Models/yolo11n.onnx
+          ls -la Assets/ArShooter/Models
+
+      - name: Restore Unity Library cache
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build with Unity (GameCI)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          buildName: ARStrike
+          buildMethod: ArShooter.EditorTools.ArShooterSetup.BuildAndroid
+          androidExportType: androidPackage
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ARStrike-android-apk
+          path: build/Android
+          if-no-files-found: error
+          retention-days: 14

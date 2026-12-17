@@ -1,0 +1,14 @@
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild*/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+.vs/
+.idea/
+
+# Detection model is exported in CI, not committed (licence + size)
+/Assets/ArShooter/Models/*.onnx
+/Assets/ArShooter/Models/*.onnx.meta
