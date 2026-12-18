@@ -81,6 +81,14 @@ then runs `ArShooterSetup.BuildAndroid`. That step applies the player settings, 
 4. **Betting.** The payout rule in `Scoreboard.Payout` is only a preview. Real stakes come in step 4 through a Soroban
    escrow contract on Stellar testnet. Get legal advice before mainnet.
 
+## Landing page
+
+`site/index.html` is the game's landing page: one self-contained HTML file with a playable demo in the hero.
+The **Landing page** workflow (`.github/workflows/pages.yml`) puts it on GitHub Pages at
+https://abhishek-079.github.io/ar-strike/ whenever `site/` changes on `main`.
+One-time setup: in **Settings > Pages**, set **Source** to **GitHub Actions**.
+Changes under `site/` don't start the Android build.
+
 ## Roadmap
 
 1. ✅ Free-play prototype (this)
