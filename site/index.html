@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Strike</title>
+<meta name="claude:search" content="Landing page for AR Strike, an augmented reality laser-tag shooter played through a phone camera with 3 to 5 friends over 5 rounds. The hero is a playable phone mock-up where you tap Fire to hit a strafing player and score headshots. Bold red and near-black poster style with big condensed type, sections on how a match works, weapons, optional Stellar testnet stakes and the roadmap. Also known as a game website or AR FPS launch page.">
+<meta name="description" content="AR Strike: laser tag through your phone camera. 3 to 5 friends, 5 rounds, the people around you are the targets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#ff2d3d;--deep:#14040a;--ink2:#2a0a12;--yel:#ffe14d;--white:#fff7f2;--mut:#e9c9cc}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--white);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0 0 .4em;letter-spacing:.01em}
+h2{font-size:clamp(36px,5vw,56px)}
+h3{font-size:26px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;border:3px solid var(--deep);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.b1{background:var(--deep);color:var(--yel)}
+.b2{background:transparent;color:var(--deep)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:var(--red);color:var(--deep);border-bottom:3px solid var(--deep)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px)}
+.logo{font:28px Anton,Impact,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:18px;margin-left:auto;font-weight:600;overflow-x:auto}
+.links a{text-decoration:none;flex:none;padding:10px 0}
+.links a:hover{text-decoration:underline}
+@media(max-width:720px){.links{display:none}nav .btn{margin-left:auto}}
+nav .btn{min-height:44px;padding:0 18px}
+
+/* hero */
+.hero{background:var(--red);color:var(--deep);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(64px,11vw,168px);line-height:.88;margin-bottom:.15em}
+.hero .lede{font-size:clamp(19px,2vw,24px);font-weight:600;max-width:30ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.tiny{font-size:14px;opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px;border-top:3px solid var(--deep);padding-top:18px}
+.stats b{display:block;font:44px/1 Anton,Impact,sans-serif}
+.stats span{font-size:14px;font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{margin-inline:auto}}
+.ring{position:absolute;border:3px solid var(--deep);border-radius:50%;opacity:.12;pointer-events:none}
+
+/* phone */
+.phone{width:min(100%,360px);aspect-ratio:9/18.5;background:#0b0306;border-radius:44px;padding:12px;box-shadow:18px 22px 0 var(--deep);position:relative;transform:rotate(3deg)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;margin-left:-42px;background:#0b0306;border-radius:12px;z-index:3}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.scr svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;inset:0;pointer-events:none;font:13px/1.2 Inter,sans-serif;color:#fff}
+.top{position:absolute;top:52px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start}
+.pill{background:rgba(20,4,10,.72);border-radius:10px;padding:6px 10px;font-weight:800}
+.pill small{display:block;font-weight:600;opacity:.8;font-size:11px}
+.ammo{position:absolute;left:14px;bottom:18px;background:rgba(20,4,10,.72);border-radius:12px;padding:8px 12px}
+.ammo b{font:30px/1 Anton,Impact,sans-serif}
+.fire{position:absolute;right:14px;bottom:16px;width:84px;height:84px;border-radius:50%;background:var(--red);border:4px solid #fff;color:#fff;font:22px Anton,Impact,sans-serif;pointer-events:auto;cursor:pointer;box-shadow:0 5px 0 #7a0e18}
+.fire:active{transform:translateY(3px);box-shadow:0 2px 0 #7a0e18}
+.rel{position:absolute;right:108px;bottom:22px;width:52px;height:52px;border-radius:50%;background:rgba(20,4,10,.75);border:3px solid #fff;color:#fff;font-weight:800;font-size:12px;pointer-events:auto;cursor:pointer}
+.xh{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;transition:transform .08s}
+.xh.on path,.xh.on circle{stroke:var(--red)}
+.hm{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0}
+.hm.go{animation:hm .35s ease-out}
+.hm.hs path{stroke:var(--yel)}
+@keyframes hm{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.3)}}
+.flash{position:absolute;right:40px;bottom:120px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe14d 30%,rgba(255,45,61,0) 70%);opacity:0}
+.flash.go{animation:fl .09s}
+@keyframes fl{0%,100%{opacity:0}40%{opacity:1}}
+.dmg{position:absolute;font:24px Anton,Impact,sans-serif;color:#fff;opacity:0;text-shadow:0 2px 0 #000}
+.dmg.go{animation:dm .6s ease-out forwards}
+.dmg.hs{color:var(--yel)}
+@keyframes dm{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+.ban{position:absolute;left:0;right:0;top:40%;text-align:center;font:34px Anton,Impact,sans-serif;background:var(--red);padding:8px 0;transform:scaleY(0);transition:transform .15s}
+.ban.on{transform:scaleY(1)}
+.feed{position:absolute;right:14px;top:110px;text-align:right;font-weight:700;font-size:12px}
+.feed div{background:rgba(20,4,10,.7);padding:4px 8px;border-radius:6px;margin-bottom:4px}
+.hint{position:absolute;left:0;right:0;bottom:118px;text-align:center;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}
+.shake{animation:sh .12s}
+@keyframes sh{25%{transform:translate(2px,-2px)}75%{transform:translate(-2px,1px)}}
+#tg{animation:strafe 3.6s ease-in-out infinite alternate}
+@keyframes strafe{0%{transform:translateX(-70px)}35%{transform:translateX(10px)}60%{transform:translateX(-10px)}100%{transform:translateX(70px)}}
+#tg.dead{opacity:0;transition:opacity .3s}
+
+/* sections */
+.dark{background:var(--deep)}
+.ink2{background:var(--ink2)}
+.yel{background:var(--yel);color:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:3px solid var(--red)}
+.steps div{padding:24px 20px 8px 0;border-right:1px solid rgba(255,255,255,.12);padding-left:20px}
+.steps div:first-child{padding-left:0}
+.steps div:last-child{border-right:0}
+.steps i{font:64px/1 Anton,Impact,sans-serif;color:var(--red);font-style:normal;display:block;margin-bottom:8px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div{border-right:0;padding-left:0}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.rounds{display:flex;gap:8px;margin:20px 0 10px}
+.rounds span{flex:1;height:64px;border-radius:10px;display:grid;place-items:center;font:26px Anton,Impact,sans-serif;background:rgba(255,255,255,.08)}
+.rounds span.w{background:var(--red)}
+.rounds span.l{background:#4a1d27}
+.guns{display:grid;gap:16px}
+.gun{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;background:rgba(255,255,255,.05);border-radius:18px;padding:18px}
+.gun svg{width:120px;height:56px}
+.gun p{margin:0;font-size:15px;color:var(--mut)}
+.meter{height:10px;background:rgba(255,255,255,.12);border-radius:6px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--yel)}
+.ml{font-size:13px;color:var(--mut);margin-top:8px}
+.pot{margin:24px 0}
+.potbar{display:flex;height:72px;border-radius:14px;overflow:hidden;border:3px solid var(--deep);font-weight:800}
+.potbar div{display:flex;align-items:center;padding:0 16px}
+.pw{background:var(--deep);color:var(--yel);flex:95}
+.pf{background:var(--red);color:var(--deep);flex:5;padding:0!important;justify-content:center}
+.potl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-top:8px}
+.note{border:3px solid var(--deep);border-radius:14px;padding:14px 18px;font-weight:600;font-size:15px;max-width:none}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px}
+.road div{border-radius:16px;padding:18px;background:rgba(255,255,255,.06);border-top:6px solid #4a1d27}
+.road div.done{border-top-color:var(--red);background:rgba(255,45,61,.12)}
+.road b{display:block;font:22px/1.1 Anton,Impact,sans-serif;margin-bottom:6px}
+.road small{font-size:13px;color:var(--mut)}
+.road em{font-style:normal;font-weight:800;color:var(--red);font-size:13px}
+@media(max-width:960px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.road{grid-template-columns:minmax(0,1fr)}}
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+@media(max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}}
+.safe h3{font-size:24px;color:var(--yel)}
+.safe p{color:var(--mut);font-size:16px}
+.final{background:var(--red);color:var(--deep);text-align:center}
+.final h2{font-size:clamp(48px,8vw,112px);line-height:.9}
+.final .cta{justify-content:center}
+.final p{margin-inline:auto}
+footer{background:var(--deep);font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){#tg{animation:none;transform:translateX(0)}.btn,.xh{transition:none}html{scroll-behavior:auto}.hm.go,.dmg.go,.flash.go,.shake{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="AR Strike home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="3.5"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+      AR STRIKE
+    </a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#match">The match</a>
+      <a href="#arsenal">Arsenal</a>
+      <a href="#stakes">Stakes</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+    <a class="btn b1" href="https://github.com/Abhishek-079/ar-strike/actions">Get the APK</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="ring" style="width:900px;height:900px;right:-260px;top:-200px"></div>
+  <div class="ring" style="width:560px;height:560px;right:-80px;top:-20px"></div>
+  <div class="wrap">
+    <div>
+      <h1>AR<br>STRIKE</h1>
+      <p class="lede">Laser tag through your phone camera. Your friends are the targets, the whole block is the map.</p>
+      <div class="cta">
+        <a class="btn b1" href="https://github.com/Abhishek-079/ar-strike/actions">Download Android test build</a>
+        <a class="btn b2" href="https://github.com/Abhishek-079/ar-strike">View the code</a>
+      </div>
+      <p class="tiny">Early prototype. Android APK from GitHub Actions, iOS build coming later.</p>
+      <div class="stats">
+        <div><b>3–5</b><span>players a room</span></div>
+        <div><b>5</b><span>rounds a match</span></div>
+        <div><b>60</b><span>fps target</span></div>
+        <div><b>2×</b><span>headshot damage</span></div>
+      </div>
+    </div>
+
+    <div class="phone" aria-label="Playable demo: tap Fire when the crosshair is on the player">
+      <div class="scr" id="scr">
+        <svg class="scene" viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3d5c"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>
+            <linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a3a"/><stop offset="1" stop-color="#1e1416"/></linearGradient>
+            <linearGradient id="vest" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#e0b81f"/></linearGradient>
+          </defs>
+          <rect width="300" height="600" fill="url(#sky)"/>
+          <circle cx="220" cy="250" r="34" fill="#ffd39a" opacity=".7"/>
+          <!-- far skyline -->
+          <path d="M0 300V230h30v-30h26v50h20v-70h34v60h22v-40h30v70h24v-90h40v80h24v-30h50v100z" fill="#8a5a6a" opacity=".55"/>
+          <!-- near buildings -->
+          <path d="M-10 340V250h70v-20h40v110zM210 340V210h50v-16h50v146z" fill="#4b2c3a"/>
+          <g fill="#ffd39a" opacity=".75"><rect x="10" y="266" width="10" height="14"/><rect x="32" y="266" width="10" height="14"/><rect x="10" y="296" width="10" height="14"/><rect x="72" y="246" width="10" height="14"/><rect x="226" y="226" width="10" height="14"/><rect x="246" y="256" width="10" height="14"/><rect x="272" y="212" width="10" height="14"/><rect x="226" y="286" width="10" height="14"/></g>
+          <rect y="338" width="300" height="262" fill="url(#gnd)"/>
+          <path d="M150 338L60 600M150 338L240 600" stroke="#7a5a5a" stroke-width="2" opacity=".5"/>
+          <!-- tree -->
+          <rect x="250" y="300" width="8" height="60" fill="#2a1a1a"/><circle cx="254" cy="290" r="26" fill="#2d4a3a"/><circle cx="262" cy="282" r="14" fill="#3d6a4f"/>
+          <!-- player -->
+          <g id="tg">
+            <ellipse cx="150" cy="468" rx="40" ry="8" fill="#000" opacity=".35"/>
+            <path d="M132 400l-6 64h14l10-48 10 48h14l-6-64z" fill="#22263a"/>
+            <path d="M138 400l-2 64h4l10-48z" fill="#2f3550"/>
+            <path d="M126 316q24-12 48 0l6 50-8 36h-44l-8-36z" fill="#334"/>
+            <path d="M130 320q20-9 40 0l4 44-6 28h-36l-6-28z" fill="url(#vest)"/>
+            <path d="M130 320q8-4 14-5l-4 77h-4l-6-28z" fill="#fff59a" opacity=".6"/>
+            <rect x="136" y="356" width="28" height="6" fill="#14040a" opacity=".5"/>
+            <path d="M126 322l-14 46 8 4 16-38zM174 322l14 46-8 4-16-38z" fill="#3d4466"/>
+            <circle cx="150" cy="300" r="16" fill="#c98a6a"/>
+            <path d="M134 298q0-18 16-18t16 18q-6-8-16-8t-16 8z" fill="#2a1a14"/>
+            <circle cx="144" cy="302" r="1.8" fill="#2a1a14"/><circle cx="156" cy="302" r="1.8" fill="#2a1a14"/>
+            <!-- detection box -->
+            <g id="box">
+              <rect x="108" y="270" width="84" height="202" fill="none" stroke="#ff2d3d" stroke-width="2.5" rx="4"/>
+              <rect x="108" y="256" width="84" height="8" rx="3" fill="#14040a" opacity=".8"/>
+              <rect id="hp" x="109" y="257" width="82" height="6" rx="2" fill="#ff2d3d"/>
+              <text x="108" y="250" font-family="Inter,sans-serif" font-size="11" font-weight="800" fill="#fff">RIYA · YELLOW</text>
+            </g>
+          </g>
+        </svg>
+        <div class="hud" id="hud">
+          <div class="top">
+            <div class="pill">ROUND <span id="rd">3</span>/5<small>You 1 · Riya 1</small></div>
+            <div class="pill" style="text-align:right">SCORE <span id="sc">0</span><small id="tm">0:58</small></div>
+          </div>
+          <div class="feed" id="feed"></div>
+          <svg class="xh" id="xh" viewBox="0 0 46 46"><circle cx="23" cy="23" r="12" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M23 2v10M23 34v10M2 23h10M34 23h10" stroke="#fff" stroke-width="2.5"/></svg>
+          <svg class="hm" id="hm" viewBox="0 0 34 34"><path d="M4 4l9 9M30 4l-9 9M4 30l9-9M30 30l-9-9" stroke="#fff" stroke-width="3.5"/></svg>
+          <div class="dmg" id="dmg"></div>
+          <div class="flash" id="fl"></div>
+          <div class="ban" id="ban">ELIMINATED</div>
+          <div class="hint" id="hint">Tap FIRE when the crosshair turns red</div>
+          <div class="ammo">RIFLE<br><b id="am">30</b> / 90</div>
+          <button class="rel" id="rel" type="button">R</button>
+          <button class="fire" id="fire" type="button" aria-label="Fire">FIRE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band dark" id="how">
+  <div class="wrap">
+    <h2>Point. Strike. Win the round.</h2>
+    <p>No headset, no arena, no special gear. Each phone finds people on camera with an on-device AI model and turns the street, the park or your office into the map.</p>
+    <div class="steps">
+      <div><i>1</i><h3>Open a room</h3><p>Get 3 to 5 friends in, pick a vest colour each, and ready up.</p></div>
+      <div><i>2</i><h3>Raise your phone</h3><p>The camera spots every player and drops a tracking box on them.</p></div>
+      <div><i>3</i><h3>Strike</h3><p>Crosshair turns red on a target. Tap Fire. Aim high for 2× headshots.</p></div>
+      <div><i>4</i><h3>Take the match</h3><p>Most round wins after 5 rounds takes it. Ties go to eliminations, then damage.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink2" id="match">
+  <div class="wrap two">
+    <div>
+      <h2>Five rounds. One winner.</h2>
+      <p>Every round has a countdown, a timer and full health for everyone. Win the round by being the last one standing or by doing the most damage when the clock hits zero.</p>
+      <div class="rounds" aria-label="Example match: won rounds 1, 3 and 5, lost 2 and 4">
+        <span class="w">W</span><span class="l">L</span><span class="w">W</span><span class="l">L</span><span class="w">W</span>
+      </div>
+      <p class="ml">Example match: 3 rounds to 2 wins it.</p>
+    </div>
+    <div>
+      <h2>Built to feel fast</h2>
+      <p>The HUD runs at 60 fps and falls back to a steady 30 fps on phones that can't hold it. Detection runs about 20 times a second on the phone's GPU, and tracking smooths every box in between.</p>
+      <p>Hit markers, tracers, muzzle flash, recoil shake, kill feed, damage vignette and banners are all in the prototype.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="arsenal">
+  <div class="wrap two">
+    <div>
+      <h2>Arsenal</h2>
+      <p>Two weapons to start, with ammo, reloads and crosshair bloom. Swap mid-fight. More arrive with the polish update.</p>
+    </div>
+    <div class="guns">
+      <div class="gun">
+        <svg viewBox="0 0 120 56" aria-hidden="true"><path d="M6 22h78l10-6h20v10H94l-6 6H56l-6 18H36l4-18H6z" fill="#ff2d3d"/><path d="M6 22h78l10-6h20v4H6z" fill="#ff7a85"/><rect x="58" y="32" width="10" height="16" rx="2" fill="#7a0e18"/></svg>
+        <div><h3>Rifle</h3><p>Fully automatic. Hold Fire and control the spray.</p>
+          <div class="meter"><i style="width:85%"></i></div><div class="ml">Fire rate</div></div>
+      </div>
+      <div class="gun">
+        <svg viewBox="0 0 120 56" aria-hidden="true"><path d="M30 18h60v12H62l-4 20H44l4-20H30z" fill="#ffe14d"/><path d="M30 18h60v4H30z" fill="#fff59a"/><rect x="58" y="30" width="6" height="6" fill="#8a6d00"/></svg>
+        <div><h3>Pistol</h3><p>Semi-auto. One tap, one shot, perfect for headshots.</p>
+          <div class="meter"><i style="width:40%"></i></div><div class="ml">Fire rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band yel" id="stakes">
+  <div class="wrap two">
+    <div>
+      <h2>Put something on it</h2>
+      <p>Free to play, always. Want stakes? Everyone in the room puts the same amount of stablecoin into an escrow contract on Stellar, and the winner takes the pot.</p>
+      <p class="note">Coming in a later update and testnet only for now. No real money until the contract is audited and the legal side is cleared.</p>
+    </div>
+    <div class="pot">
+      <h3>Where a pot goes</h3>
+      <div class="potbar"><div class="pw">95% to the match winner</div><div class="pf">5%</div></div>
+      <div class="potl"><span>Paid out by the contract</span><span>Game fee</span></div>
+      <p style="margin-top:20px">Example: 5 players stake 10 USDC each. The winner gets 47.50, the game keeps 2.50.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="roadmap">
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <div class="road" id="road"></div>
+  </div>
+</section>
+
+<section class="band ink2">
+  <div class="wrap">
+    <h2>Play it right</h2>
+    <div class="safe">
+      <div><h3>Only with friends who agreed</h3><p>You're pointing a camera at real people. Play with your crew, never at strangers.</p></div>
+      <div><h3>Phones, not props</h3><p>No toy guns or realistic replicas. The phone is the blaster, and that's the point.</p></div>
+      <div><h3>Watch your step</h3><p>Pick open, safe spaces. Stay off roads and keep an eye on what's around you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>GAME ON.</h2>
+    <p>Grab the Android test build, round up four friends and run the first match.</p>
+    <div class="cta">
+      <a class="btn b1" href="https://github.com/Abhishek-079/ar-strike/actions">Download Android test build</a>
+      <a class="btn b2" href="https://github.com/Abhishek-079/ar-strike">Star on GitHub</a>
+    </div>
+    <p class="tiny">Needs an ARCore-capable Android phone with Google Play Services for AR.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>AR Strike · prototype, December 2026</span>
+    <span><a href="https://github.com/Abhishek-079/ar-strike">GitHub</a> · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const road = [
+    ["Free-play prototype","Camera detection, weapons, HUD, 5-round match on one phone.",1],
+    ["Online rooms","3–5 players, server-confirmed hits, rounds run by the server.",0],
+    ["Polish","Real VFX, sound, weapon models and UI art.",0],
+    ["Stakes on testnet","Stellar wallet and a USDC escrow contract.",0],
+    ["Audit","Security review and contract audit before mainnet.",0]
+  ];
+  document.getElementById('road').innerHTML = road.map((r,i)=>
+    `<div class="${r[2]?'done':''}"><em>${r[2]?'Done':'Step '+(i+1)}</em><b>${r[0]}</b><small>${r[1]}</small></div>`).join('');
+
+  const $ = id => document.getElementById(id);
+  const scr=$('scr'), tg=$('tg'), box=$('box'), xh=$('xh'), hm=$('hm'), dmg=$('dmg'), fl=$('fl'), ban=$('ban'), hint=$('hint');
+  let hp=100, ammo=30, score=0, dead=false, reloading=false, t=58, kills=0;
+
+  function onTarget(){
+    if(dead) return null;
+    const b=box.getBoundingClientRect(), x=xh.getBoundingClientRect();
+    const cx=x.left+x.width/2, cy=x.top+x.height/2, pad=6;
+    if(cx<b.left-pad||cx>b.right+pad||cy<b.top-pad||cy>b.bottom+pad) return null;
+    return {head:(cy-b.top)/b.height<0.2};
+  }
+  function retrig(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+  function reload(){
+    if(reloading||ammo===30) return;
+    reloading=true; $('am').textContent='…';
+    setTimeout(()=>{ammo=30;reloading=false;$('am').textContent=ammo},900);
+  }
+  function feed(msg){
+    const d=document.createElement('div'); d.textContent=msg; $('feed').prepend(d);
+    setTimeout(()=>d.remove(),2600);
+  }
+  function fire(){
+    if(reloading) return;
+    if(ammo<=0){reload();return}
+    ammo--; $('am').textContent=ammo;
+    retrig(fl,'go'); retrig(scr,'shake');
+    hint.style.display='none';
+    const hit=onTarget();
+    if(!hit) return;
+    const d=hit.head?40:20;
+    hp=Math.max(0,hp-d); score+=d;
+    $('hp').setAttribute('width',82*hp/100);
+    $('sc').textContent=score;
+    hm.classList.toggle('hs',hit.head); retrig(hm,'go');
+    dmg.textContent=hit.head?'HEADSHOT '+d:d; dmg.classList.toggle('hs',hit.head);
+    dmg.style.left='calc(50% + 18px)'; dmg.style.top='calc(50% - 40px)'; retrig(dmg,'go');
+    if(hp===0){
+      dead=true; kills++; score+=100; $('sc').textContent=score;
+      tg.classList.add('dead'); ban.classList.add('on');
+      feed('You ⟶ Riya'+(hit.head?' (headshot)':''));
+      setTimeout(()=>ban.classList.remove('on'),1100);
+      setTimeout(()=>{hp=100;$('hp').setAttribute('width',82);tg.classList.remove('dead');dead=false},1800);
+    }
+  }
+  $('fire').addEventListener('pointerdown',e=>{e.preventDefault();fire()});
+  $('fire').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fire()}});
+  $('rel').addEventListener('click',reload);
+  scr.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;fire()});
+  function loop(){xh.classList.toggle('on',!!onTarget());requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  setInterval(()=>{t=t>0?t-1:60;$('tm').textContent='0:'+String(t).padStart(2,'0')},1000);
+}
+</script>
+</body>
+</html>
