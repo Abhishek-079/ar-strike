@@ -98,8 +98,8 @@ namespace ArShooter.EditorTools
             PlayerSettings.allowedAutorotateToPortrait = false;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
 
-            // Android: ARCore needs API 24+, and the stores need 64-bit IL2CPP builds.
-            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
+            // Android: Unity 6.3 needs API 25+, and the stores need 64-bit IL2CPP builds.
+            PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel25;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             // ARCore works with Vulkan and GLES3; GLES3 first is the most widely compatible.
